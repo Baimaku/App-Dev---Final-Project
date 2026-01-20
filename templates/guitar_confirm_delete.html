@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+    <form method="post">{% csrf_token %}
+        <p>Delete {{ guitar.name }}?</p>
+        <button type="submit">Yes</button>
+    </form>
+{% endblock %}

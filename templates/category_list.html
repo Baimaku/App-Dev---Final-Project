@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Categories</h2>
+    <ul>
+        {% for c in categories %}
+            <li>{{ c.name }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

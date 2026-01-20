@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>R.WAVES GUITAR SHOP</h2>
+
+<!-- Category Filter -->
+<div class="category-form">
+<form method="get">
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if request.GET.category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+    </select>
+    <button>Filter</button>
+</form>
+</div>
+
+<!-- Guitar Cards -->
+<div class="guitar-container">
+{% for guitar in guitars %}
+    <div class="guitar-card">
+        {% if guitar.image %}
+            <img src="{{ guitar.image.url }}" alt="{{ guitar.name }}">
+        {% endif %}
+        <h3>{{ guitar.name }}</h3>
+        <p>{{ guitar.brand }}</p>
+        <p>₱{{ guitar.price }}</p>
+        <a href="/edit/{{ guitar.id }}/">Edit</a> |
+        <a href="/delete/{{ guitar.id }}/">Delete</a> <br>
+        <a href="/add-to-cart/{{ guitar.id }}/">Add to Cart 🛒</a>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}

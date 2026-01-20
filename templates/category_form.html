@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Add Category</h2>
+    <form method="post" class="category-form">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Category name" required>
+        <button>Add</button>
+    </form>
+{% endblock %}
